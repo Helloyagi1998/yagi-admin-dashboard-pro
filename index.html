@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yagi Admin Dashboard Pro</title>
+  <style>
+    :root {
+      --bg1: #081426;
+      --bg2: #10294d;
+      --text: white;
+      --card: white;
+      --cardText: #111;
+      --accent: gold;
+      --soft: #f8f9fc;
+      --border: #1d4ed8;
+      --danger: #e63946;
+      --success: green;
+      --muted: #777;
+    }
+
+    body.light {
+      --bg1: #eef4ff;
+      --bg2: #dce8ff;
+      --text: #111;
+      --card: white;
+      --cardText: #111;
+      --accent: #f5c542;
+      --soft: #f5f7fc;
+      --border: #2563eb;
+      --danger: #e63946;
+      --success: green;
+      --muted: #666;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom, var(--bg1), var(--bg2));
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+      transition: 0.3s ease;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .clock {
+      background: rgba(255,255,255,0.12);
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-weight: bold;
+      font-size: 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    .theme-btn {
+      background: var(--accent);
+      color: black;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      font-size: 38px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      color: #ddd;
+      font-size: 18px;
+    }
+
+    body.light .header p {
+      color: #333;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 35px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      color: var(--cardText);
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+      border-left: 8px solid var(--accent);
+    }
+
+    .stat-card h3 {
+      font-size: 18px;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .stat-card p {
+      font-size: 32px;
+      font-weight: bold;
+      color: #0b1f3a;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .box {
+      background: var(--card);
+      color: var(--cardText);
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.16);
+    }
+
+    .box h2 {
+      color: #0b1f3a;
+      margin-bottom: 18px;
+      font-size: 28px;
+    }
+
+    .box input {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid #ccc;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .box button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: black;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 12px;
+      transition: 0.3s;
+    }
+
+    .box button:hover {
+      transform: scale(1.02);
+    }
+
+    .search-box {
+      margin-top: 12px;
+    }
+
+    .task-counter {
+      margin: 15px 0 10px;
+      background: var(--soft);
+      padding: 12px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: bold;
+      color: #0b1f3a;
+    }
+
+    .clear-btn {
+      background: var(--danger) !important;
+      color: white !important;
+    }
+
+    .task-list {
+      display: grid;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .task-card {
+      background: var(--soft);
+      padding: 18px;
+      border-radius: 14px;
+      border-left: 6px solid var(--border);
+    }
+
+    .task-card.completed {
+      border-left: 6px solid var(--success);
+      opacity: 0.85;
+    }
+
+    .task-card p {
+      font-size: 17px;
+      margin-bottom: 12px;
+      color: #222;
+      word-break: break-word;
+    }
+
+    .task-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .complete-btn,
+    .delete-btn {
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      color: white;
+    }
+
+    .complete-btn {
+      background: #2563eb;
+    }
+
+    .delete-btn {
+      background: var(--danger);
+    }
+
+    .activity-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .activity-item {
+      background: var(--soft);
+      padding: 16px;
+      border-radius: 14px;
+      border-left: 6px solid var(--accent);
+      color: #222;
+    }
+
+    .activity-item strong {
+      color: #0b1f3a;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 25px 10px;
+      font-size: 17px;
+    }
+
+    @media (max-width: 900px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .header h1 {
+        font-size: 30px;
+      }
+
+      .box h2 {
+        font-size: 24px;
+      }
+
+      .stat-card p {
+        font-size: 28px;
+      }
+
+      .topbar {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="topbar">
+      <div class="clock" id="liveClock">🕒 Loading time...</div>
+      <button class="theme-btn" onclick="toggleTheme()">🌗 Toggle Theme</button>
+    </div>
+
+    <div class="header">
+      <h1>📊 Yagi Admin Dashboard Pro</h1>
+      <p>Manage tasks, monitor activity, and organize your workflow like a real admin panel</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3>Total Users</h3>
+        <p>1,245</p>
+      </div>
+      <div class="stat-card">
+        <h3>Total Sales</h3>
+        <p>320</p>
+      </div>
+      <div class="stat-card">
+        <h3>Orders</h3>
+        <p>89</p>
+      </div>
+      <div class="stat-card">
+        <h3>Revenue</h3>
+        <p>$12,480</p>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+
+      <div class="box">
+        <h2>📝 Task Manager</h2>
+        <input type="text" id="taskInput" placeholder="Enter a new task..." />
+        <button onclick="addTask()">Add Task</button>
+
+        <input type="text" id="searchTask" class="search-box" placeholder="🔍 Search tasks..." oninput="displayTasks()" />
+
+        <div class="task-counter" id="taskCounter">Total Tasks: 0</div>
+
+        <button class="clear-btn" onclick="clearAllTasks()">Clear All Tasks</button>
+
+        <div id="taskList" class="task-list"></div>
+      </div>
+
+      <div class="box">
+        <h2>⚡ Recent Activity</h2>
+        <div class="activity-list">
+          <div class="activity-item"><strong>New User:</strong> John joined the platform</div>
+          <div class="activity-item"><strong>Payment:</strong> New payment of $250 received</div>
+          <div class="activity-item"><strong>Order:</strong> 3 new orders placed today</div>
+          <div class="activity-item"><strong>Message:</strong> Support request received</div>
+          <div class="activity-item"><strong>Update:</strong> Dashboard synced successfully</div>
+          <div class="activity-item"><strong>Reminder:</strong> Weekly report pending review</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    let tasks = JSON.parse(localStorage.getItem("yagiDashboardTasksPro")) || [];
+    let theme = localStorage.getItem("yagiDashboardTheme") || "dark";
+
+    if (theme === "light") {
+      document.body.classList.add("light");
+    }
+
+    function saveTasks() {
+      localStorage.setItem("yagiDashboardTasksPro", JSON.stringify(tasks));
+    }
+
+    function addTask() {
+      const taskInput = document.getElementById("taskInput");
+      const taskText = taskInput.value.trim();
+
+      if (!taskText) {
+        alert("Please enter a task.");
+        return;
+      }
+
+      tasks.unshift({
+        text: taskText,
+        completed: false
+      });
+
+      saveTasks();
+      displayTasks();
+      taskInput.value = "";
+    }
+
+    function toggleTask(index) {
+      tasks[index].completed = !tasks[index].completed;
+      saveTasks();
+      displayTasks();
+    }
+
+    function deleteTask(index) {
+      if (confirm("Delete this task?")) {
+        tasks.splice(index, 1);
+        saveTasks();
+        displayTasks();
+      }
+    }
+
+    function clearAllTasks() {
+      if (tasks.length === 0) {
+        alert("No tasks to clear.");
+        return;
+      }
+
+      if (confirm("Clear all tasks?")) {
+        tasks = [];
+        saveTasks();
+        displayTasks();
+      }
+    }
+
+    function displayTasks() {
+      const taskList = document.getElementById("taskList");
+      const taskCounter = document.getElementById("taskCounter");
+      const searchValue = document.getElementById("searchTask").value.toLowerCase();
+
+      taskList.innerHTML = "";
+
+      const filteredTasks = tasks.filter(task =>
+        task.text.toLowerCase().includes(searchValue)
+      );
+
+      taskCounter.innerHTML = `Total Tasks: ${filteredTasks.length}`;
+
+      if (filteredTasks.length === 0) {
+        taskList.innerHTML = `<div class="empty">No matching tasks found 👀</div>`;
+        return;
+      }
+
+      filteredTasks.forEach((task) => {
+        const realIndex = tasks.indexOf(task);
+
+        taskList.innerHTML += `
+          <div class="task-card ${task.completed ? "completed" : ""}">
+            <p>${task.completed ? "✅ " : ""}${task.text}</p>
+            <div class="task-buttons">
+              <button class="complete-btn" onclick="toggleTask(${realIndex})">
+                ${task.completed ? "Undo" : "Complete"}
+              </button>
+              <button class="delete-btn" onclick="deleteTask(${realIndex})">Delete</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("light");
+      const currentTheme = document.body.classList.contains("light") ? "light" : "dark";
+      localStorage.setItem("yagiDashboardTheme", currentTheme);
+    }
+
+    function updateClock() {
+      const clock = document.getElementById("liveClock");
+      const now = new Date();
+      clock.innerHTML = "🕒 " + now.toLocaleString();
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+    displayTasks();
+  </script>
+
+</body>
+</html>
